@@ -1,5 +1,5 @@
 # RollFor
-A World of Warcraft (1.12.1 and 2.5.2) addon that manages rolling for items.  
+A World of Warcraft (1.12.1) addon that manages rolling for items.  
 
 ## New in this fork
 This version includes the following new features:
@@ -22,7 +22,7 @@ This version includes the following new features:
 
 **Classic Look**
 
-<img src="https://github.com/sica42/roll-for-vanilla/blob/master/docs/classic-look.png?v=2)">
+<img src="https://github.com/sica42/roll-for-vanilla/blob/master/docs/classic-look.png?v=2">
 
 Enable: `/rf config classic-look`
 
@@ -35,7 +35,7 @@ In this example, the addon shows the soft-ressed items in the loot list.
 The Master Looter raid-rolls the trash item, then rolls non-SR items.  
 Then the SR items are rolled.
 
-<img src="https://github.com/sica42/roll-for-vanilla/blob/master/docs/bindings.gif?v=2" alt="overview" style="width:1350px;height:350">
+<img src="https://github.com/sica42/roll-for-vanilla/blob/master/docs/bindings.gif?v=2" alt="overview" style="width:1350px;height:350px">
 
 View better quality (fullscreen): https://youtu.be/f5nY-CxreIM
 
@@ -97,7 +97,6 @@ Disable this feature with:
 
 ### Soft res integration
  * Integrates with https://raidres.fly.dev (1.12.1).
- * Integrates with https://softres.it (2.5.2) via Gargul Export.
  * Minimap icon shows soft res status and who did not soft res.
  * Fully automated (shows who soft ressed, only accepts rolls from players who SR).
 
@@ -160,9 +159,9 @@ instead of `/rf`. "arf" stands for "All Roll For".
 
 ## Soft-Res setup
 
-1. Create a Soft Res list at https://raidres.fly.dev (1.12.1) or https://softres.it (2.5.2).  
+1. Create a Soft Res list at https://raidres.fly.dev (1.12.1).  
 2. Ask raiders to add their items.
-3. When ready, lock the raid and click on **RollFor export** (raidres.fly.dev) or **Gargul Export** (softes.it) button.
+3. When ready, lock the raid and click on the **RollFor export** (raidres.fly.dev) button.
 
 <img src="https://github.com/sica42/roll-for-vanilla/blob/master/docs/raidres-export.jpg" alt="Raidres export" style="width:720px;height:350">
 

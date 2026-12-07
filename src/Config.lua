@@ -12,10 +12,6 @@ local RollType = m.Types.RollType
 
 local M = {}
 
----@alias Expansion
----| "Vanilla"
----| "BCC"
-
 ---@alias Config table
 
 ---@param db table
@@ -130,7 +126,6 @@ function M.new( db, event_bus )
   end
 
   local function print_transmog_rolling_setting( show_threshold )
-    if m.bcc then return end
     local tmog_rolling_enabled = db.tmog_rolling_enabled
     local threshold = show_threshold and tmog_rolling_enabled and string.format( " (%s)", hl( db.tmog_roll_threshold ) ) or ""
     info( string.format( "Transmog rolling is %s%s.", tmog_rolling_enabled and m.msg.enabled or m.msg.disabled, threshold ) )
@@ -466,15 +461,7 @@ function M.new( db, event_bus )
   init()
 
   ---@param setting_key string
-  ---@param expansion Expansion?
-  ---@param not_available_value any?
-  local function get( setting_key, expansion, not_available_value )
-    if expansion and (expansion == "Vanilla" and m.bcc or expansion == "BCC" and m.vanilla) then
-      return function()
-        return not_available_value
-      end
-    end
-
+  local function get( setting_key )
     return function()
       return db[ setting_key ]
     end
@@ -502,7 +489,7 @@ function M.new( db, event_bus )
     show_minimap_button = show_minimap_button,
     subscribe = subscribe,
     tmog_roll_threshold = get( "tmog_roll_threshold" ),
-    tmog_rolling_enabled = get( "tmog_rolling_enabled", "Vanilla", false ),
+    tmog_rolling_enabled = get( "tmog_rolling_enabled" ),
     unlock_minimap_button = unlock_minimap_button,
     default_rolling_time_seconds = get( "default_rolling_time_seconds" ),
     master_loot_frame_rows = get( "master_loot_frame_rows" ),

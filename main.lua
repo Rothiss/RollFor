@@ -205,7 +205,8 @@ local function create_components()
       end
 
       local link = item_link( name, item_id, quality )
-      local item = make_dropped_item( item_id, name, link, tooltip_link, quality, 1, texture, boe, nil, true )
+      local is_boss_loot = true
+      local item = make_dropped_item( item_id, name, link, tooltip_link, quality, 1, texture, boe, nil, is_boss_loot )
 
       table.insert( result, item )
     end
