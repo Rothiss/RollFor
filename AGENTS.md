@@ -1,7 +1,7 @@
 # AGENTS.md — RollFor
 
 WoW **1.12.1** (`## Interface: 11200`) addon: automated item roller with soft-res
-(raidres.fly.dev) and master-loot tooling. Fork auto-syncs from `sica42/RollFor`.
+(raidres.top) and master-loot tooling. Fork auto-syncs from `sica42/RollFor`.
 **1.12-only** — BCC/TBC support (`libs/bcc`, `src/bcc`, `RollFor-BCC.toc`) was
 removed; do not re-add it.
 
