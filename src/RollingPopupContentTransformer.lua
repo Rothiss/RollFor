@@ -175,14 +175,15 @@ function M.new( config )
       local definition = M.button_definitions[ button.type ]
       if not definition then error( string.format( "Unsupported button type: %s", button.type or "nil" ) ) end
 
-      if not button.should_display_callback or button.should_display_callback() then
-        table.insert( content, {
-          type = definition.type,
-          label = definition.label,
-          width = definition.width,
-          on_click = button.callback
-        } )
-      end
+      local disabled = button.disabled or (button.should_display_callback and not button.should_display_callback())
+
+      table.insert( content, {
+        type = definition.type,
+        label = definition.label,
+        width = definition.width,
+        on_click = button.callback,
+        disabled = disabled
+      } )
     end
   end
 

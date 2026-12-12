@@ -670,6 +670,10 @@ function M.new(
       winners[ 1 ].award_callback = nil
     end
 
+    if getn( data.winners ) == 0 then
+      table.insert( buttons, { type = "Roll", callback = function() end, disabled = true } )
+    end
+
     add_raid_roll_button( buttons, "RaidRoll", item, data.item_count )
 
     if candidate_count > 0 then add_award_other_button( dropped_item, buttons, candidates, winners, RS.NormalRoll ) end
