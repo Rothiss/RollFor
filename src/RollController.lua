@@ -357,8 +357,17 @@ function M.new(
         end
 
         if m.is_ctrl_key_down() and config.enable_quick_award_ctrl() then
-          ---@type ItemCandidate
-          local candidate = m.find( config.quick_award_ctrl(), candidates, "name" )
+          ---@type ItemCandidate?
+          local candidate
+
+          for name in string.gmatch( config.quick_award_ctrl() or "", "[^,]+" ) do
+            local trimmed = string.gsub( string.gsub( name, "^%s+", "" ), "%s+$", "" )
+            candidate = m.find( trimmed, candidates, "name" )
+
+            if candidate and candidate.online then
+              break
+            end
+          end
 
           if candidate and candidate.online then
             if config.disable_quick_award_confirm() and ( config.disable_quick_award_confirm_bop() or dropped_item.bind ~= "BindOnPickup" ) then

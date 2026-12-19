@@ -266,10 +266,22 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
           end
         end )
 
-      this.quick_award_ctrl = e.create_config( "Award Ctrl-click to the following player", "quick_award_ctrl", "text|width=70",
-        "Specify which player should receive loot when ctrl-clicking \"...\" button.", function( value )
+      this.quick_award_ctrl = e.create_config( "Award Ctrl-click to the following player(s)", "quick_award_ctrl", "text|width=70",
+        "Specify which player should receive loot when ctrl-clicking \"...\" button. Separate multiple names with commas; the first online match is used.", function( value )
           if this.disabled then return end
-          if group_roster.is_player_in_my_group( value ) then
+
+          local in_group = false
+
+          for name in string.gmatch( value or "", "[^,]+" ) do
+            local trimmed = string.gsub( string.gsub( name, "^%s+", "" ), "%s+$", "" )
+
+            if group_roster.is_player_in_my_group( trimmed ) then
+              in_group = true
+              break
+            end
+          end
+
+          if in_group then
             this:SetTextColor( 0.1254, 0.6235, 0.9764, 1 )
           else
             this:SetTextColor( 1, .3, .3, 1 )
