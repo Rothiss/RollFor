@@ -44,7 +44,16 @@ Shared vanilla/Lua-5.0 conventions (this/arg1..N/getn/tinsert/math.mod/…, no
 ## Versioning & workflows
 - Bump `RollFor.toc` `## Version:` (single source; read via `GetAddOnMetadata`). Keep
   README "New in this fork" in sync.
-- `.github/workflows/rothiss-sync.yml` hourly-merges `sica42/RollFor` `main` →
+- `.github/workflows/rothiss-sync.yml` hourly rebases this fork onto `sica42/RollFor` `main` →
   `master` and **can clobber local edits to shared files** (README/toc/libs).
 - `.github/workflows/release.yml` packages `RollFor-<ver>.zip` on tag `v*`.
 - `.gitattributes` enforces LF — keep it that way.
+
+## Git policy
+
+Personal-use fork — no upstream pull requests. Never run `git commit`, `git push`,
+`git pull`, `git merge`, or `git rebase`; only read-only commands (`git diff`,
+`git status`, `git log`, `git show`). Upstream sync is handled by the CI
+`rothiss-sync.yml` (rebase + Discord alert on conflict); leave committing/pushing
+to the maintainer.
+
