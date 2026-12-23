@@ -270,10 +270,8 @@ function M.new( api, import_encoded_softres_data, softres_check, softres, clear_
       frame.editbox:SetText( softres_data or "" )
 
       frame:Show()
-
-      if not softres_data or softres_data == "" then
-        frame.editbox:SetFocus()
-      end
+      frame.editbox:SetFocus()
+      frame.editbox:HighlightText()
     end
   end
 
