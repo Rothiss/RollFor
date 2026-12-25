@@ -42,6 +42,7 @@ function M.new( db, event_bus )
     [ "enable_quick_award_ctrl" ] = { cmd = "enable-quick-award-ctrl", display = "Enable Ctrl-click on award other button", help = "Enable Ctrl-click on award others button to award pre-selected player" },
     [ "disable_quick_award_confirm" ] = { cmd = "disable-quick-award-confirm", display = "Disable confirmation on quick award", help = "disable confirmation on quick award (shift/ctrl click)" },
     [ "disable_quick_award_confirm_bop" ] = { cmd = "disable-quick-award-confirm-bop", display = "Allow BOP items to be quick awarded without confirmation", help = "allow BOP items to be quick looted without confirmation popup" },
+    [ "update_warning" ] = { cmd = "update-warning", display = "Update warning", help = "toggle new version warning" },
   }
 
   local function notify_subscribers( event, value )
@@ -71,6 +72,7 @@ function M.new( db, event_bus )
     if db.client_show_roll_popup == nil then db.client_show_roll_popup = "Off" end
     if db.client_auto_hide_popup == nil then db.client_auto_hide_popup = false end
     if db.quick_award_ctrl == nil then db.quick_award_ctrl = "Disabled" end
+    if db.update_warning == nil then db.update_warning = false end
     if not db.award_filter then
       db.award_filter = {
         item_quality = { Uncommon = 1, Rare = 1, Epic = 1, Legendary = 1 },

@@ -139,7 +139,7 @@ local function create_components()
   M.tooltip_reader = m.TooltipReader.new( M.api() )
 
   ---@type VersionBroadcast
-  M.version_broadcast = m.VersionBroadcast.new( db( "version_broadcast" ), M.player_info, version.str )
+  M.version_broadcast = m.VersionBroadcast.new( db( "version_broadcast" ), M.player_info, version.str, M.config )
 
   ---@type AwardedLoot
   M.awarded_loot = m.AwardedLoot.new( db( "awarded_loot" ), M.group_roster, M.config )
@@ -361,9 +361,6 @@ local function create_components()
 
   -- TODO: Add type.
   M.welcome_popup = m.WelcomePopup.new( m.FrameBuilder, M.ace_timer, db( "welcome_popup" ) )
-
-  -- TODO: Add type.
-  M.roll_for_ad = m.RollForAd.new( M.player_info )
 
   ---@type RollingStrategyFactory
   M.rolling_strategy_factory = m.RollingStrategyFactory.new(

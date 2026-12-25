@@ -23,7 +23,7 @@ local c = m.colorize_player_by_class
 ---@param db table
 ---@param player_info PlayerInfo
 ---@param my_version string
-function M.new( db, player_info, my_version )
+function M.new( db, player_info, my_version, config )
   local function version_recently_reminded()
     if not db.last_new_version_reminder_timestamp then return false end
 
@@ -63,11 +63,11 @@ function M.new( db, player_info, my_version )
     db.last_new_version_reminder_timestamp = m.lua.time()
     db.new_version = ver
     pp( string.format( "New version (%s) is available!", m.colors.highlight( string.format( "v%s", ver ) ) ) )
-    pp( "https://github.com/obszczymucha/roll-for-vanilla/releases/download/latest/RollFor.zip" )
+    pp( "https://github.com/Rothiss/RollFor" )
   end
 
   local function on_version( their_version )
-    if m.is_new_version( my_version, their_version ) and not version_recently_reminded() then
+    if config.update_warning() and m.is_new_version( my_version, their_version ) and not version_recently_reminded() then
       notify_about_new_version( their_version )
     end
   end
